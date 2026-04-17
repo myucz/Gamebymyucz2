@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tebak Angka Level</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #eef2f3;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    .box {
+        background: white;
+        width: 320px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    input, select, button {
+        padding: 10px;
+        font-size: 16px;
+        margin: 5px;
+        width: 80%;
+    }
+
+    .info {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🎯 Tebak Angka</h2>
+
+    <select id="level" onchange="startGame()">
+        <option value="10">Mudah (1 - 10)</option>
+        <option value="50">Sedang (1 - 50)</option>
+        <option value="100">Sulit (1 - 100)</option>
+    </select>
+
+    <input type="number" id="guess" placeholder="Masukkan tebakan">
+    <button onclick="check()">Tebak</button>
+
+    <div class="info" id="message"></div>
+    <p>❤️ Nyawa: <span id="life"></span></p>
+</div>
+
+<script>
+    let maxNumber;
+    let target;
+    let life;
+
+    function startGame() {
+        maxNumber = Number(document.getElementById("level").value);
+
+        if (maxNumber === 10) life = 5;
+        else if (maxNumber === 50) life = 7;
+        else life = 10;
+
+        target = Math.floor(Math.random() * maxNumber) + 1;
+        document.getElementById("life").textContent = life;
+        document.getElementById("message").textContent = "Game dimulai!";
+        document.getElementById("guess").value = "";
+    }
+
+    function check() {
+        const guess = Number(document.getElementById("guess").value);
+        const msg = document.getElementById("message");
+
+        if (!guess || guess < 1 || guess > maxNumber) {
+            msg.textContent = "Masukkan angka yang valid!";
+            return;
+        }
+
+        life--;
+        document.getElementById("life").textContent = life;
+
+        if (guess === target) {
+            msg.textContent = "🎉 BENAR! Kamu menang!";
+        } else if (life === 0) {
+            msg.textContent = `💀 Game Over! Angkanya ${target}`;
+        } else if (guess > target) {
+            msg.textContent = "📉 Terlalu besar!";
+        } else {
+            msg.textContent = "📈 Terlalu kecil!";
+        }
+    }
+
+    startGame();
+</script>
+
+</body>
+</html>

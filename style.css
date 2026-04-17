@@ -1,0 +1,39 @@
+body {
+  font-family: Arial,Sans-Serif;
+  background: #BBDD;
+  }
+.box {
+   background: black;
+   width: 120px;
+   margin: auto;
+   padding: 20px;
+   border-radius: 10px;
+   box-shadow: 0 0 20px rgba(0,0,0,0.2);
+   text-align: center;
+  }
+h1 {
+  font-size: 30px;
+  font-family: Georgia;
+  text-align: center;
+  background: #ff35;
+}
+h4 {
+  font-display: Arial,Sans-Serif;
+  text-align: center;
+}
+p {
+  font-size: 20px;
+  font-family: Georgia;
+  background: ;
+  text-align: center;
+  color:black;
+}
+button {
+   margin: auto;
+   padding: 10px 10px;
+   font-size: 10px;
+   cursor: pointer;
+   text-align: center;
+   background: white;
+}
+  

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Puzzle Angka</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f4f4f4;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    .puzzle {
+        width: 240px;
+        height: 240px;
+        margin: 20px auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+    }
+
+    .tile {
+        width: 55px;
+        height: 55px;
+        background: #4CAF50;
+        color: white;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .empty {
+        background: #ddd;
+        cursor: default;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>Game Puzzle Angka</h1>
+<p>Susun angka dari 1 sampai 15</p>
+
+<div class="puzzle" id="puzzle"></div>
+
+<button onclick="shuffle()">Acak Ulang</button>
+
+<script>
+    const puzzle = document.getElementById("puzzle");
+    let numbers = [...Array(15).keys()].map(n => n + 1);
+    numbers.push("");
+
+    function render() {
+        puzzle.innerHTML = "";
+        numbers.forEach((num, index) => {
+            const tile = document.createElement("div");
+            tile.className = "tile";
+            if (num === "") {
+                tile.classList.add("empty");
+            } else {
+                tile.textContent = num;
+                tile.onclick = () => move(index);
+            }
+            puzzle.appendChild(tile);
+        });
+    }
+
+    function move(index) {
+        const emptyIndex = numbers.indexOf("");
+        const validMoves = [
+            emptyIndex - 1,
+            emptyIndex + 1,
+            emptyIndex - 4,
+            emptyIndex + 4
+        ];
+
+        if (validMoves.includes(index)) {
+            [numbers[index], numbers[emptyIndex]] = 
+            [numbers[emptyIndex], numbers[index]];
+            render();
+        }
+    }
+
+    function shuffle() {
+        for (let i = numbers.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+        }
+        render();
+    }
+
+    shuffle();
+</script>
+
+</body>
+</html>
